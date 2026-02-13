@@ -1,0 +1,52 @@
+<project name="Health_Management_Assesment1" default="jar" basedir=".">
+
+	<!-- ===== Properties ===== -->
+	<property name="src.dir" value="src"/>
+	<property name="build.dir" value="build"/>
+	<property name="classes.dir" value="${build.dir}/classes"/>
+	<property name="jar.dir" value="${build.dir}/jar"/>
+	<property name="lib.dir" value="lib"/>
+	<property name="sample.class" value="MainClass.Driver"/>
+
+	<!-- ===== build Clean target===== -->
+	<target name="clean">
+		<delete dir="${build.dir}"/>
+	</target>
+
+	<!-- ===== initialzation:  ===== -->
+
+	<target name="init">
+		<mkdir dir="${lib.dir}"/>
+	</target>
+
+	<!-- ===== Compile ===== -->
+	<target name="compile" depends="clean">
+		<mkdir dir="${classes.dir}"/>
+
+		<javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               includeantruntime="false"
+               debug="true">
+			<!-- <classpath>
+                <fileset dir="${lib.dir}" includes="**/*.jar"/>
+            </classpath>-->
+		</javac>
+	</target>
+
+	<!-- ===== JAR ===== -->
+	<target name="jar" depends="compile">
+		<mkdir dir="${jar.dir}"/>
+
+		<jar destfile="${jar.dir}/Health_Mgmnt_Assesment1.jar" basedir="${classes.dir}">
+			<manifest>
+
+				<!-- we change in value and add whereever is our main class -->
+				<attribute name="Main-Class" value="${sample.class}"/>
+			</manifest>
+
+			<!-- to take or accept the .jar files in -->
+			<!--<zipgroupfileset dir="${lib.dir}" includes="*.jar" />-->
+		</jar>
+	</target>
+
+</project>
